@@ -5,10 +5,11 @@ import Property from './Property';
 import Listings from './Listings';
 import Login from './Login';
 import Register from './Register';
+import CreateListing from './CreateListing';
 import './index.css';
 import './i18n';
 
-function App() {
+function AppContent() {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showRegisterModal, setShowRegisterModal] = useState(false);
   const [isAuthenticated, setAuthenticated] = useState(false);
@@ -29,75 +30,85 @@ function App() {
   };
 
   return (
+    <div className="app">
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Home
+              openLoginModal={openLoginModal}
+              openRegisterModal={openRegisterModal}
+              isAuthenticated={isAuthenticated}
+            />
+          }
+        />
+        <Route
+          path="/listings"
+          element={
+            <Listings
+              openLoginModal={openLoginModal}
+              openRegisterModal={openRegisterModal}
+              isAuthenticated={isAuthenticated}
+            />
+          }
+        />
+        <Route
+          path="/property/:id"
+          element={
+            <Property
+              openLoginModal={openLoginModal}
+              openRegisterModal={openRegisterModal}
+              isAuthenticated={isAuthenticated}
+            />
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <Login
+              onClose={closeModals}
+              onSwitchToRegister={openRegisterModal}
+              setAuthenticated={setAuthenticated}
+            />
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <Register
+              onClose={closeModals}
+              onSwitchToLogin={openLoginModal}
+              setAuthenticated={setAuthenticated}
+            />
+          }
+        />
+        <Route
+          path="/create-listing"
+          element={<CreateListing onClose={closeModals} />}
+        />
+      </Routes>
+      {showLoginModal && (
+        <Login
+          onClose={closeModals}
+          onSwitchToRegister={openRegisterModal}
+          setAuthenticated={setAuthenticated}
+        />
+      )}
+      {showRegisterModal && (
+        <Register
+          onClose={closeModals}
+          onSwitchToLogin={openLoginModal}
+          setAuthenticated={setAuthenticated}
+        />
+      )}
+    </div>
+  );
+}
+
+function App() {
+  return (
     <Router>
-      <div className="app">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <Home
-                openLoginModal={openLoginModal}
-                openRegisterModal={openRegisterModal}
-                isAuthenticated={isAuthenticated}
-              />
-            }
-          />
-          <Route
-            path="/listings"
-            element={
-              <Listings
-                openLoginModal={openLoginModal}
-                openRegisterModal={openRegisterModal}
-                isAuthenticated={isAuthenticated}
-              />
-            }
-          />
-          <Route
-            path="/property/:id"
-            element={
-              <Property
-                openLoginModal={openLoginModal}
-                openRegisterModal={openRegisterModal}
-                isAuthenticated={isAuthenticated}
-              />
-            }
-          />
-          <Route
-            path="/login"
-            element={
-              <Login
-                onClose={closeModals}
-                onSwitchToRegister={openRegisterModal}
-                setAuthenticated={setAuthenticated}
-              />
-            }
-          />
-          <Route
-            path="/register"
-            element={
-              <Register
-                onClose={closeModals}
-                onSwitchToLogin={openLoginModal}
-                setAuthenticated={setAuthenticated}
-              />
-            }
-          />
-        </Routes>
-        {showLoginModal && (
-          <Login
-            onClose={closeModals}
-            onSwitchToRegister={openRegisterModal}
-            setAuthenticated={setAuthenticated}
-          />
-        )}
-        {showRegisterModal && (
-          <Register
-            onClose={closeModals}
-            onSwitchToLogin={openLoginModal}
-            setAuthenticated={setAuthenticated}
-          />
-        )}
-      </div>
+      <AppContent />
     </Router>
   );
 }
